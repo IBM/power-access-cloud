@@ -212,7 +212,7 @@ func (r *ServiceReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 	}
 
 	// If Reconcile returned a custom requeue result, use it
-	if result.RequeueAfter > 0 || result.Requeue {
+	if result.RequeueAfter > 0 {
 		return result, nil
 	}
 
