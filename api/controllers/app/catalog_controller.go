@@ -52,7 +52,7 @@ func filterOwnedServices(ctx context.Context, scope *appscope.CatalogScope) ([]c
 			return nil
 		}
 
-		if capiutil.IsOwnedByObject(acc, scope.Catalog) {
+		if capiutil.IsOwnedByObject(acc, scope.Catalog, appv1alpha1.GroupVersion.WithKind("Catalog").GroupKind()) {
 			ownedServices = append(ownedServices, obj)
 		}
 

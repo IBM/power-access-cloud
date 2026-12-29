@@ -19,7 +19,6 @@ package v1alpha1
 import (
 	"github.com/IBM-Cloud/power-go-client/power/models"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	capiv1beta1 "sigs.k8s.io/cluster-api/api/v1beta1"
 )
 
 // EDIT THIS FILE!  THIS IS SCAFFOLDING FOR YOU TO OWN!
@@ -131,7 +130,7 @@ type ServiceStatus struct {
 
 	// Conditions defines current service state of the service
 	// +optional
-	Conditions capiv1beta1.Conditions `json:"conditions,omitempty"`
+	Conditions []metav1.Condition `json:"conditions,omitempty"`
 
 	// VirtualMachine status spec
 	VirtualMachine VirtualMachineStatus `json:"virtualMachine,omitempty"`
