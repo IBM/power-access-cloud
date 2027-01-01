@@ -1,4 +1,4 @@
-version: '3'
+version: "3"
 
 volumes:
   postgres_data:
@@ -6,7 +6,7 @@ volumes:
 
 services:
   postgres:
-    image: postgres:14.4
+    image: postgres:16
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
@@ -14,7 +14,7 @@ services:
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD: password
   keycloak:
-    image: quay.io/keycloak/keycloak:26.5.7
+    image: quay.io/keycloak/keycloak:26.8.3
     command: start-dev
     environment:
       KC_DB: postgres
@@ -24,7 +24,7 @@ services:
       KC_DB_SCHEMA: public
       KC_DB_PASSWORD: password
       KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: Pa55w0rd
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?set KEYCLOAK_ADMIN_PASSWORD}
       KEYCLOAK_WELCOME_THEME: pac
       KEYCLOAK_DEFAULT_THEME: pac
     ports:

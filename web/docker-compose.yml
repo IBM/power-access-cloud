@@ -13,7 +13,7 @@ services:
     ports:
       - "5432:5432"
   keycloak:
-    image: quay.io/keycloak/keycloak:21.0.2
+    image: quay.io/keycloak/keycloak:26.8.3
     command: start-dev #--log-level=DEBUG
     restart: always
     environment:
