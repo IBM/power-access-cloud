@@ -24,6 +24,9 @@ env:
   IMAGE_NAME: ${{ secrets.ICR_NAMESPACE || github.repository }}
 
 
+permissions:
+  contents: read
+
 jobs:
   build:
 
