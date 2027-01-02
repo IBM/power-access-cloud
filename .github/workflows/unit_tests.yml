@@ -10,6 +10,9 @@ on:
       - 'main'
       - 'release-*'
 
+permissions:
+  contents: read
+
 jobs:
   # Calling reusable workflow
   call-fetch-go-version:

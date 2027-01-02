@@ -24,6 +24,9 @@ env:
    # Use docker.io for Docker Hub if empty
   REGISTRY: icr.io
 
+permissions:
+  contents: read
+
 jobs:
   license:
     runs-on: ubuntu-latest
